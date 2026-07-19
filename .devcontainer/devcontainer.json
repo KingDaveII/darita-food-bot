@@ -7,5 +7,14 @@
         "golang.go"
       ]
     }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "nodeGypDependencies": true,
+      "version": "lts",
+      "npmVersion": "lts",
+      "pnpmVersion": "latest",
+      "nvmVersion": "latest"
+    }
   }
 }
