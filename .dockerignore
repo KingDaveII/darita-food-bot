@@ -1,0 +1,33 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Dev environment
+.devcontainer
+.vscode
+*.code-workspace
+
+# Docker's own files
+Dockerfile
+.dockerignore
+compose.yaml
+compose.yml
+
+# Docs
+*.md
+LICENSE
+docs/
+
+# Local secrets and state — never ship these
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Build output
+/bin
+/out
+/dist
+bot
