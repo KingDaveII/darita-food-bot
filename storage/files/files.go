@@ -4,12 +4,12 @@ import (
 	"encoding/gob"
 	"errors"
 	"fmt"
-	"github.com/KingDaveII/darita-food-bot/lib/e"
-	"github.com/KingDaveII/darita-food-bot/storage"
 	"math/rand"
 	"os"
 	"path/filepath"
-	"time"
+
+	"github.com/KingDaveII/darita-food-bot/lib/e"
+	"github.com/KingDaveII/darita-food-bot/storage"
 )
 
 type Storage struct {
@@ -68,7 +68,6 @@ func (s Storage) PickRandom(userName string) (page *storage.Page, err error) {
 	}
 
 	// TODO: optimize
-	rand.Seed(time.Now().UnixNano())
 	n := rand.Intn(len(files))
 
 	file := files[n]

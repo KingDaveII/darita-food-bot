@@ -27,11 +27,14 @@ func main() {
 	log.Printf("opening sqlite at %s", abs)
 	s, err := sqlite.New(abs)
 	if err != nil {
-		log.Fatal("failed to initialize SQLite storage: ", err)
+		log.Fatal("failed to create SQLite storage: ", err)
 	}
 
 	// TODO: Add a proper context with timeout or cancellation handling
-	s.Init(context.TODO())
+	err = s.Init(context.TODO())
+	if err != nil {
+		log.Fatal("failed to initialize SQLite storage: ", err)
+	}
 
 	eventsProcessor := telegram.New(
 		tgClient.New(tgBotHost, token),
