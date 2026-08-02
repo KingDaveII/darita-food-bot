@@ -7,7 +7,7 @@ In order to save page just send me its URL. To get random page just send /rnd co
 const msgHello = "Hi there \n\n" + msgHelp
 
 const (
-	msgUnkownCommand = "Unkown command. "
+	msgUnkownCommand = "Unknown command. "
 	msgNoSavedPages  = "You don't have saved pages yet. Just send me URL of page you want to save"
 	msgSaved         = "Page is saved. I will offer it to you later"
 	msgAlreadyExists = "You have already saved this page. I will offer it to you later"

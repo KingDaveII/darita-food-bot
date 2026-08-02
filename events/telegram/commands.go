@@ -17,13 +17,15 @@ const (
 	StartCmd = "/start"
 )
 
-func (p *Processor) doCmd(text string, chatID int, username string) error {
+func (p *Processor) doCmd(text string, chatID int, username string) (err error) {
 	text = strings.TrimSpace(text)
 
 	log.Printf("got command: %s from %s", text, username)
 
 	if isAddCmd(text) {
-		p.savePage(chatID, text, username)
+		if err := p.savePage(chatID, text, username); err != nil {
+			return err
+		}
 	}
 
 	switch text {
