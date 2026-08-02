@@ -8,14 +8,14 @@ import (
 )
 
 type Consumer struct {
-	fetcher events.Fetcher
+	fetcher   events.Fetcher
 	processor events.Processor
 	batchSize int
 }
 
 func New(fetcher events.Fetcher, processor events.Processor, batchSize int) Consumer {
 	return Consumer{
-		fetcher: fetcher,
+		fetcher:   fetcher,
 		processor: processor,
 		batchSize: batchSize,
 	}
@@ -29,7 +29,7 @@ func (c *Consumer) Start() error {
 			// TODO: add retry with backoff
 			continue
 		}
-		
+
 		if len(gotEvents) == 0 {
 			time.Sleep(1 * time.Second)
 
@@ -57,7 +57,6 @@ func (c *Consumer) handleEvents(events []events.Event) error {
 			// maybe add parallel processing of events with worker pool and channels (waitGroup)
 			continue
 		}
-
 
 	}
 

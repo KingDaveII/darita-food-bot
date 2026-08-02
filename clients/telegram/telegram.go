@@ -1,8 +1,8 @@
 package telegram
 
 import (
-	"github.com/KingDaveII/darita-food-bot/lib/e"
 	"encoding/json"
+	"github.com/KingDaveII/darita-food-bot/lib/e"
 	"io"
 	"net/http"
 	"net/url"
